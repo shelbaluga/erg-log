@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Erg workout log</title>
+<meta name="claude:search" content="A rowing machine training log for college women. Enter test pieces, intervals and steady state; it works out split, watts, Concept2 weight-adjusted score and percent of 2k watts, then charts progress for each kind of piece. A racing shell on a teal lane shows the current 2k against recruiting times. Also called an erg tracker, rowing journal or 2k tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07181d);--ink:light-dark(#082a33,#e6f2f3);--mute:light-dark(#4a666d,#9dbac0);--line:light-dark(#cfdee0,#23414a);--soft:light-dark(#dcedee,#0f2a32);--water:light-dark(#0b5265,#0a3f4e);--mark:light-dark(#0b6a82,#4fb6cc);--buoy:#ff6a3d;--err:light-dark(#b3261e,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:32px}p{margin:0}.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.apart{justify-content:space-between}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+input,select,textarea{width:100%;border-color:var(--mute)}button{cursor:pointer}
+button[aria-pressed=true]{background:var(--water);border-color:var(--water);color:#fff}
+button.go{background:var(--buoy);border-color:var(--buoy);color:#231005;font-weight:600;padding-inline:24px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+label,.lab{display:block;font-weight:500;font-size:14px}label>input,label>select,label>textarea{margin-top:4px;font-size:16px;font-weight:400}
+[hidden]{display:none!important}
+#top{background:var(--water);color:#fff;padding-bottom:0}#top .mute{color:#c4e0e4}
+#top button{background:none;border-color:#8fbfc8;color:#fff}
+.heads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 8px}.heads .num{font-size:clamp(34px,5vw,52px)}
+#course{display:block;width:100%;height:190px}#course text{fill:#fff;font:500 13px Barlow,sans-serif}
+.wide{margin-inline:calc(-1*max(5vw,16px))}
+#set{background:var(--bg);color:var(--ink);padding:20px;border-radius:8px;margin-top:16px}#set button{color:#231005;background:var(--buoy);border:0}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.log{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;margin-top:20px}
+form{display:grid;gap:18px}.g3,.g4{align-items:end}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#read{background:var(--soft);border-radius:8px;padding:24px;align-self:stretch}#read .num{font-size:84px}
+dl{margin:16px 0 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:end}
+#alt{background:var(--soft)}#alt button{border-color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}.stats .num{font-size:38px}
+.plot{position:relative}.plot svg{display:block;width:100%;height:300px}#vol{height:230px}
+svg text{fill:var(--mute);font:500 13px Barlow,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:6px;font-size:14px;line-height:1.35;width:170px}.tip b{display:block;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}th{text-align:start;font-weight:500;color:var(--mute);font-size:14px}td,th{padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:90px minmax(0,1fr) 96px 200px auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.item .num{font-size:30px}.item p{overflow-wrap:anywhere}
+.pr{background:var(--buoy);color:#231005;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:600;margin-inline-start:6px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}#toast button{background:none;color:inherit}
+#msg{color:var(--err);font-weight:500}
+@media(max-width:820px){.log,.two{grid-template-columns:minmax(0,1fr)}.two{gap:36px}.item{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.item>:nth-child(1){grid-column:1/-1}.item>:nth-child(4){grid-column:1}}
+@media(max-width:600px){.heads,.stats,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}#read .num{font-size:68px}}
+</style></head><body>
+<header id="top" class="band"><div class="in">
+ <div class="row apart"><h1>Erg log</h1><button id="setb" aria-expanded="false" aria-controls="set">Weight and goals</button></div>
+ <p id="state" class="mute small" role="status">Loading your log…</p>
+ <div id="set" hidden><div class="g4">
+  <label>Body weight (lb)<input id="p-lb" inputmode="decimal" autocomplete="off"></label>
+  <label>Racing class<select id="p-cls"><option value="open">Openweight</option><option value="light">Lightweight</option></select></label>
+  <label>Current 2k, if not logged<input id="p-two" inputmode="decimal" placeholder="7:42.0" autocomplete="off"></label>
+  <label>Goal 2k<input id="p-goal" inputmode="decimal" placeholder="7:30.0" autocomplete="off"></label></div>
+  <div class="row" style="margin-top:14px"><button id="p-save">Save</button><span id="p-msg" class="small" role="status"></span></div></div>
+ <div class="heads" id="heads"></div></div>
+ <div class="wide"><svg id="course" role="img"></svg></div>
+</header>
+<main>
+<section class="band"><div class="in"><h2 id="ft">Log a piece</h2><div class="log">
+ <form id="f" autocomplete="off" novalidate>
+  <div class="row" id="kinds" role="group" aria-label="Kind of piece"></div>
+  <div class="row" id="pre" role="group" aria-label="Common pieces"></div>
+  <div class="g3"><label>Reps<input id="reps" inputmode="numeric"></label><label>Each<input id="amt" inputmode="decimal"></label><label>Unit<select id="unit"><option value="m">meters</option><option value="min">minutes</option></select></label></div>
+  <div class="g3"><label>Enter result as<select id="mode"><option value="total">Time</option><option value="split">Split</option></select></label>
+   <label><span id="resl">Total time</span><input id="res" inputmode="decimal"></label>
+   <label>Body weight (lb)<input id="lb" inputmode="decimal"></label></div>
+  <label>Split for each rep or 500 (optional)<input id="reps-s" placeholder="1:52.1  1:51.8  1:51.0"></label>
+  <div class="g4"><label>Stroke rate<input id="rate" inputmode="decimal"></label><label>Average HR<input id="hr" inputmode="numeric"></label><label>Effort (1–10)<input id="rpe" inputmode="numeric"></label><label>Drag factor<input id="df" inputmode="numeric"></label></div>
+  <div class="g3"><label>Date (blank is today)<input id="date" type="date"></label><label style="grid-column:span 2">Notes<input id="note" maxlength="500" placeholder="Rest, race plan, how it felt"></label></div>
+  <p class="mute small">Type times as 7:24.5. On a phone keypad without a colon, 7.24.5 works too.</p>
+  <div class="row"><button class="go" id="save">Save piece</button><button type="button" id="cancel" hidden>Cancel edit</button><span id="msg" role="alert"></span></div>
+ </form>
+ <aside id="read" aria-live="polite"></aside></div></div></section>
+<section class="band" id="alt"><div class="in"><h2>Progress</h2>
+ <div class="row" style="margin-top:16px"><select id="which" aria-label="Piece to chart" style="width:auto;max-width:100%"></select><div class="row" id="mets" role="group" aria-label="Measure"></div></div>
+ <div class="stats" id="stats"></div><div class="plot"><svg id="chart" role="img"></svg><div class="tip" id="tip1" hidden></div></div><p id="cnote" class="mute small"></p></div></section>
+<section class="band"><div class="in two">
+ <div><h2>Training paces</h2><p class="mute" id="zn" style="margin-top:8px"></p><table id="zones"></table><p class="mute small" style="margin-top:10px">Bands are a share of 2k watts. Coaches draw them differently, so follow your team’s if they differ.</p></div>
+ <div><h2>Weekly meters</h2><p class="mute" id="vn" style="margin-top:8px"></p><div class="plot" style="margin-top:16px"><svg id="vol" role="img"></svg><div class="tip" id="tip2" hidden></div></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="row apart"><h2>All pieces</h2><button id="copy">Copy as CSV</button></div>
+ <div class="row" style="margin-top:14px"><select id="flt" aria-label="Filter by kind" style="width:auto"><option value="">All kinds</option><option value="test">Test pieces</option><option value="int">Intervals</option><option value="steady">Steady state</option></select><input id="q" type="search" placeholder="Search pieces and notes" aria-label="Search pieces and notes" style="flex:1 1 180px;width:auto"></div>
+ <div id="list"></div><button id="more" hidden style="margin-top:16px">Show more</button></div></section>
+<section class="band" style="background:var(--water);color:#fff"><div class="in small" style="max-width:1180px"><div style="max-width:760px"><p>Weight-adjusted scores use Concept2’s formula: time × (body weight in lb ÷ 270)<sup>0.222</sup>. Each piece keeps the weight you had that day. Compare adjusted scores with each other, not with the recruiting times, which are raw.</p><p style="margin-top:10px">The 2k markers are approximate women’s times published by recruiting sites including Spark Admissions and NCSA. They are not NCAA standards, and coaches vary. For other test distances, the 2k estimate adds or subtracts 5 seconds of split per doubling of distance (Paul’s law).</p></div></div></section>
+</main><div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KN={test:'Test piece',int:'Intervals',steady:'Steady state'};
+const PRE={test:['1x2000m','1x6000m','1x5000m','1x1000m','1x500m','1x10000m','1x30min','1x60min'],int:['8x500m','4x1000m','3x2000m','5x1500m','10x1min','6x3min','4x8min','3x10min'],steady:['1x60min','3x20min','2x30min','4x15min','3x30min','1x10000m']};
+const BM={open:[[480,'D2'],[465,'D1 range'],[450,'Broad D1'],[435,'Elite D1']],light:[[470,'Roster'],[455,'Top crews']]};
+const ZN=[['UT2','Long steady state',.55,.65],['UT1','Harder steady state',.65,.75],['AT','Threshold, 6k work',.75,.85],['TR','Around 2k pace',.85,.95],['AN','Short, hard intervals',.95,1.1]];
+const MT={split:['Split',v=>ft(v),1],adj:['Weight-adjusted split',v=>ft(v),1],watts:['Watts',v=>Math.round(v)+' W',0],wkg:['Watts per kg',v=>v.toFixed(2),0],wpb:['Watts per heartbeat',v=>v.toFixed(2),0]};
+let kind='test',edit=null,recs=[],prof={},loaded=false,col=null,met='split',which='',shown=40,undo=null,toastT;
+// maths
+function ft(s,d=1){const k=10**d,n=Math.round(s*k),h=Math.floor(n/3600/k),m=Math.floor(n/60/k)%60,r=((n%(60*k))/k).toFixed(d).padStart(d?3+d:2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+r:m+':'+r}
+function pt(t){t=String(t).trim().replace(/,/g,'.');if(!t||!/^[\d:.]+$/.test(t))return NaN;
+ if(!t.includes(':')){const p=t.split('.');if(p.length===3)t=p[0]+':'+p[1]+'.'+p[2];else if(p.length===2&&p[1].length===2&&+p[0]<60)t=p[0]+':'+p[1]}
+ const a=t.split(':');if(a.length>3||a.some(x=>x===''||isNaN(+x))||a.slice(1).some(x=>+x>=60))return NaN;return a.reduce((s,x)=>s*60+ +x,0)}
+const W=s=>2.8/(s/500)**3,S=w=>500*(2.8/w)**(1/3),wf=lb=>(lb/270)**.222,lbNow=()=>prof.lb||155;
+const meters=r=>r.unit==='m'?r.reps*r.amt:r.reps*r.amt*60/r.split*500,secs=r=>r.unit==='m'?r.reps*r.amt/500*r.split:r.reps*r.amt*60;
+const size=(a,u)=>u==='min'?a+' min':a>=1000&&a%500===0?a/1000+'k':a+'m';
+const name=r=>(r.reps>1?r.reps+' × ':'')+size(r.amt,r.unit),key=r=>[r.kind,r.reps,r.amt,r.unit].join('|');
+const is2k=r=>r.kind==='test'&&r.reps===1&&r.unit==='m'&&r.amt===2000;
+const eq=r=>{const m=meters(r);return r.kind==='test'&&r.reps===1&&m>=1000&&m<=21200?4*(r.split-5*Math.log2(m/2000)):null};
+const val=(r,m)=>m==='split'?r.split:m==='adj'?r.split*wf(r.lb):m==='watts'?W(r.split):m==='wkg'?W(r.split)/(r.lb*.45359237):r.hr?W(r.split)/r.hr:null;
+const today=()=>{const d=new Date;return iso(d)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dt=s=>new Date(s+'T12:00');
+const nice=(s,y)=>dt(s).toLocaleDateString('en-US',{month:'short',day:'numeric',...(y||s.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});
+function ref(day='9999'){const b=recs.filter(r=>r.date<=day),two=b.findLast(is2k);if(two)return{t:two.split*4,lb:two.lb,how:'Tested '+nice(two.date)};
+ if(prof.two)return{t:prof.two,lb:lbNow(),how:'Entered by you'};const e=b.findLast(r=>eq(r));if(e)return{t:eq(e),lb:e.lb,how:'Estimated from '+name(e)};return day==='9999'?null:ref()}
+const pct=r=>{const x=ref(r.date);return x?W(r.split)/W(x.t/4):null};
+const zone=p=>p<.55?'below UT2':p>=1.1?'above AN':(ZN.find(z=>p<z[3])[0]);
+// form
+function read(){const g=i=>$(i).value.trim(),n=i=>g(i)===''?null:Number(g(i).replace(',','.')),r={kind,reps:n('reps'),amt:n('amt'),unit:$('unit').value,lb:n('lb')||lbNow(),rate:n('rate'),hr:n('hr'),rpe:n('rpe'),df:n('df'),note:g('note'),date:g('date')||today(),splits:[]};
+ if(!Number.isInteger(r.reps)||r.reps<1||r.reps>100||!(r.amt>0))return{err:'Enter the reps and the length of each one.'};
+ if(!(r.lb>=70&&r.lb<=400))return{err:'Check the body weight. It should be in pounds.'};
+ if([r.rate,r.hr,r.rpe,r.df].some(x=>x!==null&&!(x>0))||r.rpe>10)return{err:'Check stroke rate, HR, effort and drag. They should be plain numbers.'};
+ if(g('reps-s')){r.splits=g('reps-s').split(/[\s;/]+/).filter(Boolean).map(pt);if(r.splits.some(x=>!(x>=65&&x<=300)))return{err:'One of the rep splits doesn’t read as a split. Separate them with spaces.'}}
+ const v=g('res');if(!v&&!r.splits.length)return{err:'Add a result.',empty:1};
+ if(!v)r.split=r.unit==='m'?r.splits.reduce((a,b)=>a+b)/r.splits.length:r.splits.length/r.splits.reduce((a,b)=>a+1/b,0);
+ else if($('mode').value==='split')r.split=pt(v);else if(r.unit==='m')r.split=pt(v)/(r.reps*r.amt)*500;else r.split=r.reps*r.amt*60/Number(v.replace(/[,\s]/g,''))*500;
+ if(!(r.split>=65&&r.split<=300))return{err:r.split?'That works out to a '+(isFinite(r.split)?ft(r.split):'')+' split. Check the result and the length.':'Check the result. Times look like 7:24.5.'};return{r}}
+const dl=a=>'<dl>'+a.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+'</dl>';
+function live(){const unit=$('unit').value;$('mode').options[0].text=unit==='m'?'Time':'Meters';$('resl').textContent=$('mode').value==='split'?'Average split':unit==='m'?'Total time':'Total meters';
+ $('res').placeholder=$('mode').value==='split'?'1:52.0':unit==='m'?'7:28.0':'7650';
+ const {r,err,empty}=read();if(!r){$('read').innerHTML=`<p class="mute">Average split /500m</p><p class="num">–:––.–</p><p style="margin-top:12px">${empty?'Enter a result to see your watts, weight-adjusted score and how hard it was against your 2k.':esc(err)}</p>`;return}
+ const p=pct(r),best=recs.filter(x=>x.id!==edit&&key(x)===key(r)).sort((a,b)=>a.split-b.split)[0],e=eq(r),d=best&&best.split-r.split,a=[['Watts',Math.round(W(r.split))],['Watts per kg',val(r,'wkg').toFixed(2)],[`Weight-adjusted split at ${r.lb} lb`,ft(val(r,'adj'))]];
+ if(r.unit==='m')a.push([r.reps>1?'Total work time':'Time',ft(secs(r))],[`Weight-adjusted time`,ft(secs(r)*wf(r.lb))]);else a.push(['Meters',Math.round(meters(r)).toLocaleString()],['Weight-adjusted meters',Math.round(meters(r)/wf(r.lb)).toLocaleString()]);
+ if(p)a.push(['Share of 2k watts',Math.round(p*100)+'%, '+zone(p)]);if(e&&!is2k(r))a.push(['Estimated 2k',ft(e)]);
+ $('read').innerHTML=`<p class="mute">Average split /500m, ${esc(name(r))}</p><p class="num">${ft(r.split)}</p><p style="font-weight:600;margin-top:6px">${best?Math.abs(d)<.05?'Level with your best':ft(Math.abs(d)).replace(/^0:0?/,'')+(d>0?' s faster than your best':' s off your best'):'First time logging this piece'}</p>`+dl(a)}
+function setKind(k,keep){kind=k;$('kinds').innerHTML=Object.keys(KN).map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${KN[x]}</button>`).join('');if(!keep)piece(PRE[k][0]);else pres()}
+const pp=s=>{const m=s.match(/^(\d+)x([\d.]+)(m|min)$/);return{reps:+m[1],amt:+m[2],unit:m[3]}};
+function pres(){$('pre').innerHTML=PRE[kind].map(s=>{const o=pp(s);return`<button type="button" data-p="${s}" aria-pressed="${+$('reps').value===o.reps&&+$('amt').value===o.amt&&$('unit').value===o.unit}">${name(o)}</button>`}).join('')}
+function piece(s){const o=pp(s);if($('unit').value!==o.unit&&$('mode').value==='total')$('res').value='';$('reps').value=o.reps;$('amt').value=o.amt;$('unit').value=o.unit;pres();live()}
+function clear(){edit=null;for(const i of['res','reps-s','rate','hr','rpe','df','note','date'])$(i).value='';$('lb').value=lbNow();$('ft').textContent='Log a piece';$('save').textContent='Save piece';$('cancel').hidden=true;$('msg').textContent='';live()}
+$('kinds').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;setKind(k);$('kinds').querySelector(`[data-k=${k}]`).focus()}};
+$('pre').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const p=b.dataset.p;piece(p);$('pre').querySelector(`[data-p="${p}"]`).focus()}};
+$('f').oninput=()=>{pres();live();$('msg').textContent=''};$('mode').onchange=()=>{$('res').value='';live()};$('cancel').onclick=clear;
+const why=e=>e?.code==='quota_exceeded'?'The log is full. Delete some old pieces first.':'That didn’t save. Your entry is still here, so try again.';
+$('f').onsubmit=async e=>{e.preventDefault();const {r,err}=read();if(!r)return $('msg').textContent=err;if(!col||!loaded)return $('msg').textContent='Your log isn’t connected yet, so this can’t be saved.';
+ const b=$('save'),was=edit&&recs.find(x=>x.id===edit);r.at=was?.at||Date.now();r.type='piece';b.disabled=true;$('msg').textContent='';const slow=setTimeout(()=>$('msg').textContent='Still saving. Check your connection.',8000);
+ try{await(edit?col.doc(edit):col.doc()).set(r);which=key(r);clear();draw();toast('Saved '+name(r)+' at '+ft(r.split))}catch(x){$('msg').textContent=why(x)}clearTimeout(slow);b.disabled=false};
+function toast(t,fn){clearTimeout(toastT);undo=fn;$('toast').innerHTML=`<span>${esc(t)}</span>${fn?'<button id="undo">Undo</button>':''}`;$('toast').hidden=false;toastT=setTimeout(()=>$('toast').hidden=true,fn?9000:3500)}
+$('toast').onclick=async e=>{if(e.target.id==='undo'&&undo){const f=undo;undo=null;$('toast').hidden=true;try{await f()}catch{toast('Couldn’t restore that piece')}}};
+// profile
+$('setb').onclick=()=>{const o=$('set').hidden;$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o)fillP()};
+function fillP(){$('p-lb').value=lbNow();$('p-cls').value=prof.cls||'open';$('p-two').value=prof.two?ft(prof.two):'';$('p-goal').value=prof.goal?ft(prof.goal):''}
+$('p-save').onclick=async()=>{const lb=Number($('p-lb').value.replace(',','.')),t=i=>$(i).value.trim()?pt($(i).value):null,two=t('p-two'),goal=t('p-goal'),m=$('p-msg');
+ if(!(lb>=70&&lb<=400))return m.textContent='Enter your weight in pounds.';if([two,goal].some(x=>x!==null&&!(x>=300&&x<=900)))return m.textContent='A 2k time should look like 7:42.0.';
+ if(!col||!loaded)return m.textContent='Your log isn’t connected yet, so this can’t be saved.';$('p-save').disabled=true;try{const nw={type:'profile',lb,cls:$('p-cls').value,two,goal};await col.doc('profile').set(nw);prof=nw;m.textContent='';if(!edit)$('lb').value=lb;$('set').hidden=true;$('setb').setAttribute('aria-expanded',false);draw();toast('Saved')}catch{m.textContent='That didn’t save. Try again.'}$('p-save').disabled=false};
+// drawing
+const T=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${c}>${esc(t)}</text>`,L=(a,b,c,d,s)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${s}/>`;
+function course(){const s=$('course'),w=s.clientWidth;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} 190`);const x=ref(),b=BM[prof.cls||'open'],g=prof.goal,lo=Math.max(495,(x?.t||0)+12,(g||0)+8),hi=Math.min(420,(x?.t||999)-10,(g||999)-8),X=t=>16+(lo-t)/(lo-hi)*(w-32);
+ let o=`<rect y="26" width="${w}" height="112" fill="#0e7189"/><rect y="82" width="${w}" height="56" fill="#0c667d"/>`;for(const y of[26,138])for(let i=8;i<w;i+=22)o+=`<circle cx="${i}" cy="${y}" r="3.5" fill="${i<120||i>w-120?'#ff6a3d':'#fff'}"/>`;
+ const wide=w/((lo-hi)/15)>58;b.forEach(([t,n],i)=>{o+=L(X(t),30,X(t),146,'stroke="#fff" stroke-opacity=".55" stroke-width="1.5"');if(wide||i%2)o+=T(X(t),162,ft(t,0),'middle')+T(X(t),179,n,'middle')});
+ if(g)o+=`<path d="M${X(g)} 134V40l-20 8 20 8" fill="#ff6a3d" stroke="#ff6a3d" stroke-width="2"/>`+T(X(g),16,'Goal '+ft(g),X(g)>w-60?'end':X(g)<60?'start':'middle');
+ const bx=x?X(x.t):Math.min(90,w*.2),y=94;let h=`<path d="M${bx-236} ${y+7}h216l14 3-14 3h-216z" fill="#07404f" opacity=".6"/>`;
+ for(let i=0;i<8;i++){const q=bx-58-i*18,d=i%2?1:-1;h+=`<path d="M${q} ${y}L${q-9} ${y+d*29}" stroke="#f6e3c4" stroke-width="2"/><path d="M${q-9} ${y+d*27}l-3 ${d*10}" stroke="#ff6a3d" stroke-width="5"/>`}
+ h+=`<path d="M${bx} ${y}C${bx-30} ${y-6} ${bx-60} ${y-6} ${bx-80} ${y-6}H${bx-190}Q${bx-225} ${y-5} ${bx-240} ${y}Q${bx-225} ${y+5} ${bx-190} ${y+6}H${bx-80}C${bx-60} ${y+6} ${bx-30} ${y+6} ${bx} ${y}Z" fill="#fff"/><path d="M${bx-48} ${y}H${bx-208}" stroke="#0b5265" stroke-width="6" stroke-linecap="round"/>`;
+ for(let i=0;i<9;i++)h+=`<circle cx="${bx-58-i*18}" cy="${y}" r="4.5" fill="${i<8?'#ffd9b8':'#ff6a3d'}"/>`;s.innerHTML=o+h;s.setAttribute('aria-label',(x?'Current 2k '+ft(x.t):'No 2k yet')+'. Markers: '+b.map(a=>a[1]+' '+ft(a[0],0)).join(', ')+(g?'. Goal '+ft(g):''))}
+function heads(){const x=ref(),b=x&&BM[prof.cls||'open'].find(a=>x.t>=a[0]),g=prof.goal,c=(l,v,n)=>`<div><p class="small">${l}</p><p class="num">${v}</p><p class="mute small">${n}</p></div>`;
+ $('heads').innerHTML=c('Current 2k',x?ft(x.t):'–',x?esc(x.how):'Log a test or enter one')+c('Weight-adjusted 2k',x?ft(x.t*wf(x.lb)):'–',(x?x.lb:lbNow())+' lb'+(prof.lb||x&&recs.some(is2k)?'':', assumed until you set yours'))+c('To your goal',g&&x?x.t<=g?'Met':(x.t-g).toFixed(1)+' s':'–',g?'Goal '+ft(g):'Set a goal 2k')+c('Next marker',x?b?ft((x.t-(BM[prof.cls||'open'].filter(a=>a[0]<x.t)[0]||b)[0])).replace(/^0:0?/,'')+' s':'Past all':'–',x&&b?b[1]+' at '+ft(b[0],0):prof.cls==='light'?'Lightweight women':'Openweight women')}
+const series=()=>recs.filter(r=>key(r)===which&&val(r,met)!==null);let pts=[];
+function chart(){const s=$('chart'),w=s.clientWidth,H=300;$('tip1').hidden=true;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${H}`);const d=series(),[,f,low]=MT[met];pts=[];
+ if(!d.length){s.style.height='110px';s.setAttribute('viewBox',`0 0 ${w} 110`);s.innerHTML=L(0,100,w,100,'stroke="var(--mute)"')+T(0,50,!recs.length?'Each piece you save adds a point here.':'Add average HR to this piece to see this.');$('stats').innerHTML='';$('cnote').textContent='';s.setAttribute('aria-label','No data yet');return}
+ s.style.height='';const v=d.map(r=>val(r,met)),best=low?Math.min(...v):Math.max(...v),first=v[0],last=v.at(-1),df=last-first,bi=v.indexOf(best),st=(l,a,n)=>`<div><p class="small mute">${l}</p><p class="num">${a}</p><p class="small mute">${n}</p></div>`;
+ $('stats').innerHTML=st('Best',f(best),nice(d[bi].date))+st('Latest',f(last),nice(d.at(-1).date))+st('Since first',d.length<2?'–':(low?Math.abs(df).toFixed(1)+' s':f(Math.abs(df))),d.length<2?'Needs two pieces':Math.abs(df)<(low?.05:.005)?'No change':(low?df<0:df>0)?low?'faster':'higher':low?'slower':'lower')+st('Times logged',d.length,'since '+nice(d[0].date));
+ let a=Math.min(...v),b=Math.max(...v);const span=Math.max(b-a,low?2:a*.06),steps=low?[.5,1,2,5,10,20]:met==='watts'?[2,5,10,20,50]:[.05,.1,.2,.5,1],step=steps.find(q=>span/q<=4)||steps.at(-1);a=Math.floor((a-step*.3)/step)*step;b=Math.ceil((b+step*.3)/step)*step;
+ const l=62,r=w-24,t=28,bt=H-34,t0=dt(d[0].date).getTime(),t1=dt(d.at(-1).date).getTime(),X=z=>t1===t0?(l+r)/2:l+16+(z-t0)/(t1-t0)*(r-l-32),Y=q=>low?t+(q-a)/(b-a)*(bt-t):bt-(q-a)/(b-a)*(bt-t);let o='';
+ for(let q=a;q<=b+step/9;q+=step)o+=L(l,Y(q),r,Y(q),'stroke="var(--line)"')+T(l-8,Y(q)+4,low?ft(q):met==='watts'?Math.round(q):q.toFixed(2),'end');
+ const same=t1===t0;pts=d.map((z,i)=>({x:same&&d.length>1?l+16+i/(d.length-1)*(r-l-32):X(dt(z.date).getTime()),y:Y(v[i]),r:z,v:v[i]}));
+ if(pts.length>1)o+=`<path d="M${pts.map(p=>p.x+' '+p.y).join('L')}" fill="none" stroke="var(--mark)" stroke-width="2" stroke-linejoin="round"/>`;
+ pts.forEach((p,i)=>o+=`<circle cx="${p.x}" cy="${p.y}" r="${i===bi?7:4.5}" fill="${i===bi?'var(--buoy)':'var(--mark)'}" stroke="var(--soft)" stroke-width="2"/>`);
+ const p=pts[bi];o+=T(p.x,p.y-13,'Best '+f(best),p.x>w-70?'end':'middle','style="fill:var(--ink);font-weight:600"');
+ o+=T(pts[0].x,H-10,nice(d[0].date),same&&d.length===1?'middle':'start');if(d.length>1&&!same)o+=T(pts.at(-1).x,H-10,nice(d.at(-1).date),'end');
+ o+='<line id="cross" stroke="var(--mute)" visibility="hidden"/>';s.innerHTML=o;s.setAttribute('aria-label',MT[met][0]+' over time: '+d.map((z,i)=>nice(z.date)+' '+f(v[i])).join(', '));$('cnote').textContent=low?'Faster splits sit higher on the chart.':met==='wpb'?'For steady state, more watts at the same heart rate means better aerobic fitness.':''}
+$('chart').onpointermove=$('chart').onpointerdown=e=>{if(!pts.length)return;const s=$('chart'),x=e.clientX-s.getBoundingClientRect().left,p=pts.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a),c=$('cross'),t=$('tip1');c.setAttribute('x1',p.x);c.setAttribute('x2',p.x);c.setAttribute('y1',28);c.setAttribute('y2',266);c.setAttribute('visibility','visible');
+ t.innerHTML=`<b>${MT[met][1](p.v)}</b>${nice(p.r.date,1)}<br>${Math.round(W(p.r.split))} W${p.r.rate?', rate '+esc(p.r.rate):''}${p.r.hr?', HR '+esc(p.r.hr):''}`;t.hidden=false;t.style.left=Math.max(0,Math.min(s.clientWidth-170,p.x+(p.x>s.clientWidth/2?-184:14)))+'px';t.style.top=Math.max(0,Math.min(200,p.y-30))+'px'};
+$('chart').onpointerleave=()=>{$('tip1').hidden=true;$('cross')?.setAttribute('visibility','hidden')};
+let bars=[];function vol(){const s=$('vol'),w=s.clientWidth,H=230;$('tip2').hidden=true;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${H}`);const m=dt(today());m.setDate(m.getDate()-(m.getDay()+6)%7);
+ bars=Array.from({length:12},(_,i)=>{const a=new Date(m);a.setDate(a.getDate()-7*(11-i));const z=new Date(a);z.setDate(z.getDate()+7);const q=recs.filter(r=>r.date>=iso(a)&&r.date<iso(z));return{a:iso(a),n:q.length,m:q.reduce((c,r)=>c+meters(r),0),st:q.filter(r=>r.kind==='steady').reduce((c,r)=>c+meters(r),0)}});
+ const mx=Math.max(...bars.map(b=>b.m)),bt=H-28,bw=w/12,k=v=>v>=99950?Math.round(v/1000)+'k':(v/1000).toFixed(1)+'k',mi=bars.findIndex(b=>b.m===mx);let o=L(0,bt,w,bt,'stroke="var(--mute)"');
+ bars.forEach((b,i)=>{const h=mx?b.m/mx*(bt-26):0,q=Math.min(24,bw-4),x=i*bw+(bw-q)/2;b.x=i*bw;if(h>1){const r=Math.min(4,h);o+=`<path data-i="${i}" d="M${x} ${bt}v${-(h-r)}q0 ${-r} ${r} ${-r}h${q-2*r}q${r} 0 ${r} ${r}v${h-r}z" fill="var(--mark)"/>`}if(b.m&&(i===11||i===mi&&(mi!==10||!bars[11].m)))o+=T(i===11?w:i*bw+bw/2,bt-h-7,k(b.m),i===11?'end':'middle','style="fill:var(--ink);font-weight:600"');if(i%4===0||i===11)o+=T(i===11?w:i*bw,H-8,i===11?'This week':nice(b.a),i===11?'end':'start')});
+ s.innerHTML=o;s.setAttribute('aria-label','Meters by week: '+bars.map(b=>nice(b.a)+' '+Math.round(b.m)).join(', '));const f=bars.slice(8),tm=f.reduce((a,b)=>a+b.m,0),ts=f.reduce((a,b)=>a+b.st,0);$('vn').textContent=tm?`${Math.round(tm).toLocaleString()} m in the last four weeks, ${Math.round(ts/tm*100)}% steady state.`:'Work meters from the last 12 weeks, rest not counted.'}
+$('vol').onpointermove=$('vol').onpointerdown=e=>{const s=$('vol'),w=s.clientWidth,i=Math.max(0,Math.min(11,Math.floor((e.clientX-s.getBoundingClientRect().left)/w*12))),b=bars[i],t=$('tip2');if(!b)return;t.innerHTML=`<b>${Math.round(b.m).toLocaleString()} m</b>Week of ${nice(b.a)}<br>${b.n} ${b.n===1?'piece':'pieces'}`;t.hidden=false;t.style.left=Math.max(0,Math.min(w-170,b.x-70))+'px';t.style.top='0px'};$('vol').onpointerleave=()=>$('tip2').hidden=true;
+function zones(){const x=ref();$('zn').textContent=x?`Worked out from your ${ft(x.t)} 2k.`:'Log a test piece, or enter your current 2k above, to fill in your splits.';$('zones').innerHTML='<thead><tr><th>Zone</th><th>Split /500m</th><th>Watts</th></tr></thead><tbody>'+ZN.map(z=>{const w=x&&W(x.t/4);return`<tr><td><b>${z[0]}</b><br><span class="small mute">${z[1]}, ${Math.round(z[2]*100)}–${Math.round(z[3]*100)}%</span></td><td>${x?ft(S(w*z[2]))+' – '+ft(S(w*z[3])):'–'}</td><td>${x?Math.round(w*z[2])+'–'+Math.round(w*z[3]):'–'}</td></tr>`}).join('')+'</tbody>'}
+function list(){const q=$('q').value.trim().toLowerCase(),f=$('flt').value,best={};for(const r of recs)if(r.kind!=='steady'){const k=key(r);if(!best[k]||r.split<best[k].split)best[k]=r}
+ const a=recs.filter(r=>(!f||r.kind===f)&&(!q||(name(r)+' '+name(r).replace(/ /g,'')+' '+KN[r.kind]+' '+(r.note||'')).toLowerCase().includes(q))).reverse();$('more').hidden=a.length<=shown;
+ $('list').innerHTML=a.slice(0,shown).map(r=>{const p=pct(r),x=[Math.round(W(r.split))+' W','adjusted '+ft(val(r,'adj')),p&&Math.round(p*100)+'% of 2k watts',r.rate&&'rate '+r.rate,r.hr&&'HR '+r.hr,r.rpe&&'effort '+r.rpe,r.df&&'drag '+r.df].filter(Boolean).join(', ');
+ return`<div class="item"><p class="mute small">${nice(r.date)}</p><div><p><b>${esc(name(r))}</b>${best[key(r)]===r?'<span class="pr">Best</span>':''} <span class="mute small">${KN[r.kind]}, ${r.unit==='m'?ft(secs(r)):Math.round(meters(r)).toLocaleString()+' m'}</span></p>${r.splits?.length?`<p class="small">${r.splits.map(v=>ft(v)).join('&ensp;')}</p>`:''}${r.note?`<p class="small mute">${esc(r.note)}</p>`:''}</div><p class="num">${ft(r.split)}</p><p class="small mute">${esc(x)}</p><div class="row"><button data-e="${esc(r.id)}" aria-label="Edit ${esc(name(r))}, ${nice(r.date)}">Edit</button><button data-d="${esc(r.id)}" aria-label="Delete ${esc(name(r))}, ${nice(r.date)}">Delete</button></div></div>`}).join('')||`<p class="mute" style="padding:28px 0">${recs.length?'No pieces match.':'Nothing logged yet. Your saved pieces will be listed here, newest first.'}</p>`}
+$('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=recs.find(x=>x.id===(b.dataset.e||b.dataset.d));if(!r)return;
+ if(b.dataset.d){const {id,...body}=r;b.disabled=true;try{await col.doc(id).delete();if(edit===id)clear();toast('Deleted '+name(r),()=>col.doc(id).set(body))}catch{b.disabled=false;toast('Couldn’t delete that piece')}return}
+ $('reps').value=r.reps;$('amt').value=r.amt;$('unit').value=r.unit;setKind(r.kind,1);edit=r.id;$('mode').value='total';$('res').value=r.unit==='m'?ft(secs(r)):Math.round(meters(r));$('reps-s').value=(r.splits||[]).map(v=>ft(v)).join('  ');for(const i of['lb','rate','hr','rpe','df','note','date'])$(i).value=r[i]??'';
+ $('ft').textContent='Edit '+name(r)+' from '+nice(r.date);$('save').textContent='Save changes';$('cancel').hidden=false;live();$('ft').scrollIntoView();$('res').focus({preventScroll:true})};
+$('flt').onchange=$('q').oninput=()=>{shown=40;list()};$('more').onclick=()=>{shown+=60;list()};
+$('copy').onclick=async()=>{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},t=['Date,Kind,Piece,Split,Time,Meters,Watts,Weight-adjusted split,Weight lb,Rate,HR,Effort,Drag,Rep splits,Notes',...recs.map(r=>[r.date,KN[r.kind],name(r),ft(r.split),ft(secs(r)),Math.round(meters(r)),Math.round(W(r.split)),ft(val(r,'adj')),r.lb,r.rate,r.hr,r.rpe,r.df,(r.splits||[]).map(v=>ft(v)).join(' '),r.note].map(c).join(','))].join('\n');try{await navigator.clipboard.writeText(t);toast('Copied '+recs.length+' pieces')}catch{toast('Your browser blocked copying')}};
+function picks(){const m=new Map;for(const r of recs){const k=key(r);m.set(k,{r,n:(m.get(k)?.n||0)+1})}if(!m.has(which)){const two=[...m.values()].find(x=>is2k(x.r));which=two?key(two.r):recs.length?key(recs.at(-1)):''}
+ $('which').innerHTML=Object.keys(KN).map(k=>{const a=[...m].filter(([,x])=>x.r.kind===k);return a.length?`<optgroup label="${KN[k]}">${a.map(([i,x])=>`<option value="${esc(i)}">${esc(name(x.r))} (${x.n})</option>`).join('')}</optgroup>`:''}).join('')||'<option>No pieces yet</option>';$('which').value=which||'No pieces yet';$('mets').innerHTML=Object.keys(MT).map(k=>`<button data-m="${k}" aria-pressed="${k===met}">${MT[k][0]}</button>`).join('')}
+$('which').onchange=e=>{which=e.target.value;chart()};$('mets').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(m){met=m;picks();chart();$('mets').querySelector(`[data-m=${m}]`).focus()}};
+function draw(){heads();course();picks();chart();zones();vol();list();live()}
+// data
+const okRec=r=>r&&KN[r.kind]&&r.reps>0&&r.amt>0&&(r.unit==='m'||r.unit==='min')&&r.split>0&&r.lb>0&&/^\d{4}-\d\d-\d\d$/.test(r.date);
+async function connect(){const say=t=>$('state').textContent=t,late=setTimeout(()=>say('Your log hasn’t loaded yet. Still trying.'),10000);let first=true;
+ try{const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await user?.id();if(!db||!id){clearTimeout(late);return say('Saving isn’t available in this view. Open the page on claude.ai while signed in.')}
+ col=db.collection('data/users/'+id);col.onSnapshot(s=>{prof=s.docs.find(d=>d.id==='profile')?.data()||{};recs=s.docs.filter(d=>d.id!=='profile').map(d=>({...d.data(),id:d.id})).filter(okRec).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0));
+ if(!s.metadata.fromCache){loaded=true;clearTimeout(late);say(recs.length?recs.length+(recs.length===1?' piece':' pieces')+' logged. Only you can see them.':'Your log is ready. Only you can see what you save.')}
+ if(first&&!edit){if(!$('lb').dataset.t)$('lb').value=lbNow();first=s.metadata.fromCache}draw()},()=>{clearTimeout(late);loaded=false;say('The connection to your log was lost. Reopen the page to keep saving.')})}catch{clearTimeout(late);say('Your log couldn’t be reached. Reopen the page to try again.')}}
+$('lb').addEventListener('input',()=>$('lb').dataset.t=1);
+const FI=['reps','amt','unit','mode','res','lb','reps-s','rate','hr','rpe','df','date','note','p-lb','p-cls','p-two','p-goal'];
+window.claude?.hot?.snapshot(()=>({kind,edit,met,which,set:!$('set').hidden,t:$('lb').dataset.t,f:FI.map(i=>$(i).value)}));
+function start(d){setKind('test');$('lb').value=lbNow();if(d?.f){kind=d.kind;edit=d.edit;met=d.met||met;which=d.which||'';if(d.t)$('lb').dataset.t=1;FI.forEach((i,n)=>{$(i).value=d.f[n]??''});setKind(kind,1);$('set').hidden=!d.set;$('setb').setAttribute('aria-expanded',!!d.set);if(edit){$('ft').textContent='Edit piece';$('save').textContent='Save changes';$('cancel').hidden=false}}draw();connect();
+ const ro=new ResizeObserver(()=>{course();chart();vol()});ro.observe($('chart'))}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>
